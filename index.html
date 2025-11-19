@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>Raw Media · Consultoria Prompt-First</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Raw Media · Consultoria Prompt-First. IA aplicada a mídia, planejamento, performance e tomada de decisão para agências e anunciantes."
+  />
+
+  <!-- Fonte Google (opcional, mas deixa mais moderno) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+    :root {
+      --bg: #050608;
+      --bg-elevated: #0d0f13;
+      --bg-soft: #151821;
+      --accent: #ff3131;
+      --accent-soft: rgba(255, 49, 49, 0.12);
+      --text: #f5f5f7;
+      --text-soft: #a4a7b3;
+      --border-soft: #252938;
+      --badge: #272b3b;
+      --radius-lg: 18px;
+      --radius-xl: 28px;
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.55);
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #181b26 0, #050608 48%, #020308 100%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      scroll-behavior: smooth;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* LAYOUT BASE */
+
+    .page {
+      min-height: 100vh;
+    }
+
+    .wrapper {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    h1, h2, h3, h4 {
+      letter-spacing: -0.03em;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--text-soft);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 16px;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .section-header {
+      max-width: 620px;
+      margin-bottom: 40px;
+    }
+
+    .section-header h2 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--text-soft);
+      font-size: 15px;
+    }
+
+    /* NAVBAR */
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(to bottom, rgba(5, 6, 8, 0.96), rgba(5, 6, 8, 0.88));
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .navbar-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .logo-box {
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 4px 10px 4px 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.7);
+    }
+
+    .logo-mark {
+      width: 16px;
+      height: 16px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      position: relative;
+    }
+
+    .logo-mark::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .logo-text {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 2px;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent);
+      transition: width 0.18s ease-out;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 13px;
+      padding: 7px 16px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.13s ease-out, box-shadow 0.13s ease-out, background 0.13s ease-out, border-color 0.13s ease-out;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff3838, #ff6b4a);
+      color: #fff;
+      box-shadow: 0 10px 35px rgba(255, 56, 56, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 40px rgba(255, 56, 56, 0.45);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.02);
+      border-color: rgba(255, 255, 255, 0.16);
+      color: var(--text-soft);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .nav-phone {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .nav-phone strong {
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .mobile-toggle {
+      display: none;
+    }
+
+    /* HERO */
+
+    .hero {
+      padding: 64px 0 80px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-size: clamp(32px, 5vw, 44px);
+      line-height: 1.05;
+      margin-bottom: 14px;
+    }
+
+    .hero-highlight {
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      color: var(--text-soft);
+      font-size: 15px;
+      max-width: 520px;
+      margin-bottom: 22px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .hero-badge {
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .hero-note {
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .hero-foot {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 18px;
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .hero-foot span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-foot-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #1ddf7b;
+      box-shadow: 0 0 0 4px rgba(29, 223, 123, 0.16);
+    }
+
+    .hero-card {
+      border-radius: var(--radius-xl);
+      background: radial-gradient(circle at top left, #262b3a 0, #131623 34%, #05060a 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: var(--shadow-soft);
+      padding: 20px 20px 18px;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.12), transparent 60%),
+        radial-gradient(circle at 100% 0, rgba(255, 49, 49, 0.18), transparent 60%);
+      opacity: 0.32;
+      mix-blend-mode: screen;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .hero-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .hero-card-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .hero-card-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(6, 8, 12, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 11px;
+      color: var(--text-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-card-pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(255, 49, 49, 0.24);
+    }
+
+    .hero-card-main {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .hero-card-metric {
+      font-size: 32px;
+      font-weight: 600;
+    }
+
+    .hero-card-metric span {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--text-soft);
+      margin-left: 4px;
+    }
+
+    .hero-card-desc {
+      font-size: 13px;
+      color: var(--text-soft);
+      margin-top: 6px;
+    }
+
+    .hero-card-list {
+      list-style: none;
+      font-size: 12px;
+      color: var(--text-soft);
+      display: grid;
+      gap: 6px;
+    }
+
+    .hero-card-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .hero-card-list li::before {
+      content: "•";
+      color: var(--accent);
+      margin-top: 0;
+      font-size: 14px;
+    }
+
+    .hero-card-footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      margin-top: 16px;
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-card-footer span {
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .hero-card-footer strong {
+      color: #fff;
+      font-weight: 500;
+    }
+
+    /* SOBRE / DIFERENCIAL / DESAFIOS */
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 36px;
+      align-items: flex-start;
+    }
+
+    .card {
+      border-radius: var(--radius-lg);
+      background: rgba(6, 8, 13, 0.88);
+      border: 1px solid var(--border-soft);
+      padding: 18px 18px 16px;
+    }
+
+    .card-accent {
+      background: radial-gradient(circle at top, #1a1f2e 0, #080a11 55%, #05060a 100%);
+    }
+
+    .card h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: var(--text-soft);
+    }
+
+    .list-check {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    .list-check li {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .list-check li::before {
+      content: "✓";
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: -1px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pill {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--text-soft);
+    }
+
+    .muted {
+      color: var(--text-soft);
+      font-size: 13px;
+    }
+
+    /* APLICAÇÕES */
+
+    .cards-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .app-card {
+      border-radius: var(--radius-lg);
+      padding: 16px 16px 14px;
+      background: radial-gradient(circle at top, #1a1e2d 0, #05060a 60%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .app-chip {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .app-chip-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .app-title {
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .app-desc {
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .tag {
+      font-size: 11px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--text-soft);
+    }
+
+    .app-footer {
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--text-soft);
+      border-top: 1px dashed rgba(255, 255, 255, 0.12);
+      padding-top: 6px;
+    }
+
+    /* MODELOS + PLANOS */
+
+    .models-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .model-card {
+      border-radius: var(--radius-lg);
+      padding: 16px 16px 14px;
+      background: rgba(6, 8, 13, 0.88);
+      border: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .model-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-soft);
+    }
+
+    .model-title {
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .model-desc {
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    .model-list {
+      list-style: none;
+      font-size: 12px;
+      margin-top: 6px;
+      color: var(--text-soft);
+      display: grid;
+      gap: 4px;
+    }
+
+    .model-list li {
+      display: flex;
+      gap: 6px;
+      align-items: flex-start;
+    }
+
+    .model-list li::before {
+      content: "›";
+      color: var(--accent);
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .pricing-card {
+      border-radius: var(--radius-lg);
+      padding: 16px 16px 14px;
+      background: rgba(6, 8, 13, 0.9);
+      border: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pricing-card.featured {
+      background: radial-gradient(circle at top, #262b3a 0, #090b13 55%, #05060a 100%);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .pricing-chip {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      border-radius: 999px;
+      padding: 3px 8px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--text-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pricing-name {
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .pricing-tagline {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .pricing-amount {
+      font-size: 20px;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .pricing-amount span {
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--text-soft);
+    }
+
+    .pricing-meta {
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .pricing-cta {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--accent);
+      cursor: pointer;
+    }
+
+    .pricing-cta span {
+      font-size: 14px;
+    }
+
+    /* TABELA COMPARATIVA */
+
+    .table-wrapper {
+      margin-top: 26px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      background: rgba(5, 6, 9, 0.96);
+      overflow: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 12px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    th {
+      background: rgba(255, 255, 255, 0.02);
+      font-weight: 500;
+      color: var(--text-soft);
+    }
+
+    tbody tr:nth-child(even) {
+      background: rgba(255, 255, 255, 0.01);
+    }
+
+    .t-check {
+      color: #30d37f;
+      font-weight: 600;
+    }
+
+    .t-empty {
+      color: #777a87;
+    }
+
+    /* CTA FINAL + CONTATO */
+
+    .cta-block {
+      border-radius: var(--radius-xl);
+      padding: 24px 22px 20px;
+      background: radial-gradient(circle at top left, #262b3a 0, #101320 40%, #06070b 100%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+    }
+
+    .cta-title {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    .cta-text {
+      font-size: 14px;
+      color: var(--text-soft);
+    }
+
+    .cta-list {
+      margin-top: 10px;
+      list-style: none;
+      display: grid;
+      gap: 4px;
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    .cta-list li::before {
+      content: "• ";
+      color: var(--accent);
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .contact-lines {
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    .contact-lines a {
+      color: #ffffff;
+      text-decoration: underline;
+      text-decoration-color: rgba(255, 255, 255, 0.35);
+      text-decoration-thickness: 1px;
+    }
+
+    /* FOOTER */
+
+    .footer {
+      padding: 28px 0 32px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .footer-right {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footer-pill {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    /* RESPONSIVO */
+
+    @media (max-width: 920px) {
+      .hero-grid,
+      .grid-2,
+      .cta-block {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-card {
+        order: -1;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-toggle {
+        display: inline-flex;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        padding: 5px 10px;
+        font-size: 12px;
+        background: rgba(0, 0, 0, 0.4);
+        cursor: pointer;
+        color: var(--text-soft);
+      }
+
+      .navbar-expanded .nav-links {
+        display: flex;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 48px;
+        padding: 12px 20px 10px;
+        background: rgba(5, 6, 8, 0.98);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        justify-content: space-around;
+      }
+
+      .pricing-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .models-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .cards-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      section {
+        padding: 64px 0;
+      }
+
+      .hero {
+        padding-top: 40px;
+      }
+
+      .pricing-grid,
+      .models-grid,
+      .cards-grid-3 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-card-main {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .cta-block {
+        padding: 18px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- NAVBAR -->
+    <header class="navbar">
+      <div class="navbar-inner">
+        <div class="nav-left">
+          <div class="logo-box">
+            <div class="logo-mark"></div>
+            <span class="logo-text">RAW MEDIA</span>
+          </div>
+          <span style="font-size:12px; color:var(--text-soft);">
+            Consultoria Prompt-First em mídia & IA
+          </span>
+        </div>
+
+        <nav class="nav-links">
+          <a href="#sobre">Sobre</a>
+          <a href="#diferencial">Diferenciais</a>
+          <a href="#aplicacoes">Aplicações</a>
+          <a href="#modelos">Modelos</a>
+          <a href="#planos">Planos</a>
+          <a href="#contato">Contato</a>
+        </nav>
+
+        <div class="nav-cta">
+          <div class="nav-phone">
+            WhatsApp: <strong>(11) 98099-3748</strong>
+          </div>
+          <a href="https://wa.me/5511980993748?text=Oi%2C+quero+saber+mais+sobre+a+Raw+Media+Prompt-First" class="btn btn-primary">
+            Falar com a Raw Media
+          </a>
+          <button class="mobile-toggle" id="mobileToggle">
+            Menu
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="topo">
+      <div class="wrapper">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-kicker">IA aplicada a mídia</div>
+            <h1 class="hero-title">
+              Consultoria <span class="hero-highlight">Prompt-First</span> para
+              mídia, performance e tomada de decisão.
+            </h1>
+            <p class="hero-subtitle">
+              A Raw Media combina 25+ anos de experiência em marketing com aplicações de Inteligência
+              Artificial para tornar operações de mídia mais eficientes, enxutas e inteligentes.
+            </p>
+
+            <div class="hero-badges">
+              <span class="hero-badge">Planejamento, operação e BI com IA</span>
+              <span class="hero-badge">Para agências e anunciantes</span>
+              <span class="hero-badge">Menos tentativa e erro, mais decisão</span>
+            </div>
+
+            <div class="hero-actions">
+              <a
+                href="https://wa.me/5511980993748?text=Quero+entender+como+a+Raw+Media+ajuda+na+minha+opera%C3%A7%C3%A3o+de+m%C3%ADdia"
+                class="btn btn-primary"
+              >
+                Agendar conversa
+              </a>
+              <a href="mailto:castilho@rawmedia.com.br" class="btn btn-ghost">
+                Receber apresentação em PDF
+              </a>
+            </div>
+            <div class="hero-note">
+              Sem compromisso: entendemos sua operação atual e sugerimos caminhos práticos de evolução com IA.
+            </div>
+
+            <div class="hero-foot">
+              <span>
+                <div class="hero-foot-dot"></div>
+                Aplicações proprietárias para análise de campanhas, Geo e OOH
+              </span>
+              <span>
+                25+ anos em mídia, dados e performance
+              </span>
+            </div>
+          </div>
+
+          <aside class="hero-card" aria-label="Resumo rápido do valor da consultoria">
+            <div class="hero-card-top">
+              <div>
+                <div class="hero-card-title">AI-Driven Media Operations</div>
+                <div class="hero-card-desc">
+                  A Raw Media opera sua mídia com IA + expertise, da leitura de dados à otimização diária.
+                </div>
+              </div>
+              <div class="hero-card-pill">
+                <div class="hero-card-pill-dot"></div>
+                Menos retrabalho, mais resultado
+              </div>
+            </div>
+
+            <div class="hero-card-main">
+              <div>
+                <div class="hero-card-metric">
+                  3x<span>+ produtividade</span>
+                </div>
+                <p class="hero-card-desc">
+                  Automação de análises e relatórios, diagnósticos instantâneos e recomendações acionáveis em
+                  segundos.
+                </p>
+              </div>
+              <ul class="hero-card-list">
+                <li>Interpretação inteligente dos dados de mídia.</li>
+                <li>Analisadores proprietários para Google, Meta, TikTok, Amazon e DV360.</li>
+                <li>Operação mais enxuta, sem aumentar equipe.</li>
+              </ul>
+            </div>
+
+            <div class="hero-card-footer">
+              <span>Ideal para pequenas e médias operações que precisam ganhar eficiência rapidamente.</span>
+              <span><strong>Starter a partir de R$ 12.000/mês</strong></span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre">
+      <div class="wrapper">
+        <div class="section-header">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Sobre a Raw Media
+          </div>
+          <h2>Consultoria em IA aplicada à mídia, feita para operar junto com o seu time.</h2>
+          <p>
+            A Raw Media nasceu para ajudar agências e anunciantes a profissionalizar a operação de mídia sem
+            aumentar estrutura — usando IA de forma prática, estratégica e orientada a resultado.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card card-accent">
+            <h3>Quem somos</h3>
+            <p>
+              Consultoria especializada em Inteligência Artificial aplicada à mídia, planejamento e performance.
+              Atuamos com pequenas e médias agências, além de anunciantes que querem ir além da operação manual
+              e ganhar eficiência com IA.
+            </p>
+            <ul class="list-check">
+              <li>Foco em eficiência, redução de custos e aceleração de resultados.</li>
+              <li>Aplicações proprietárias integradas à rotina de mídia e BI.</li>
+              <li>Visão de negócio, não apenas tecnologia.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Quem está por trás</h3>
+            <p>
+              <strong>Andre Castilho</strong>, executivo de marketing com mais de 25 anos de experiência em mídia,
+              dados e performance, atuando desde 1999 com grandes marcas e operações complexas.
+            </p>
+            <ul class="list-check">
+              <li>Agências: TV1, DM9DDB, Cheil, iD\TBWA, Suno United Creators.</li>
+              <li>Empresas: UOL, Groupon, Oi Internet, JCDecaux.</li>
+              <li>Clientes: Claro, Vivo, Samsung, Intel, Governo de SP, Banco Daycoval, OXXO, CAOA Chery e outros.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIFERENCIAL / DESAFIOS -->
+    <section id="diferencial">
+      <div class="wrapper">
+        <div class="section-header">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Diferenciais
+          </div>
+          <h2>O diferencial que sua operação de mídia precisa para crescer.</h2>
+          <p>
+            Em um mercado pressionado por eficiência e ROI, operar com IA deixa de ser opcional e passa a ser
+            vantagem competitiva clara.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card card-accent">
+            <h3>Desafios que encontramos no dia a dia</h3>
+            <ul class="list-check">
+              <li>Clientes pressionando por mais eficiência e resultado.</li>
+              <li>Complexidade crescente: multiplataformas, DOOH, Geo, BI, atribuição.</li>
+              <li>Estruturas enxutas diante de demandas cada vez maiores.</li>
+              <li>Relatórios pouco interpretativos e difíceis de transformar em ação.</li>
+              <li>Falta de tempo para análises profundas e decisões estratégicas.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Como a Raw Media atua</h3>
+            <p class="muted">
+              Uma consultoria que combina estratégia, IA generativa, ferramentas proprietárias e automação de
+              processos para transformar dados em decisões concretas.
+            </p>
+            <ul class="list-check">
+              <li>Estratégia conectada ao negócio do cliente.</li>
+              <li>IA generativa como motor de análise, criação e recomendação.</li>
+              <li>Ferramentas desenvolvidas sob medida para mídia e BI.</li>
+              <li>Leitura inteligente e contextualizada de dados de campanha.</li>
+              <li>Fluxos automatizados que reduzem tarefas manuais e retrabalho.</li>
+            </ul>
+            <div class="pill-row">
+              <span class="pill">Decisões guiadas por dados</span>
+              <span class="pill">Diagnósticos instantâneos</span>
+              <span class="pill">Operação mais estratégica</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENTREGAS -->
+    <section>
+      <div class="wrapper">
+        <div class="section-header">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Nossa entrega
+          </div>
+          <h2>O que muda na prática com a Raw Media.</h2>
+          <p>
+            A consultoria Prompt-First foi desenhada para impactar a rotina da operação de mídia, do briefing ao
+            pós-campanha.
+          </p>
+        </div>
+
+        <div class="cards-grid-3">
+          <div class="card">
+            <h3>Aumento de produtividade</h3>
+            <p class="muted">
+              Automação de atividades repetitivas e uso de IA para acelerar análises e relatórios — seu time
+              produz mais, sem crescer em headcount.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Operações mais inteligentes</h3>
+            <p class="muted">
+              Modelos que leem dados de campanha, apontam oportunidades e otimizam alocação de verba, transformando
+              mídia em um centro de inteligência.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Suporte estratégico contínuo</h3>
+            <p class="muted">
+              Acompanhamento próximo na interpretação de resultados, planejamento e decisões táticas, com foco
+              em impacto real no negócio.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Redução de custos operacionais</h3>
+            <p class="muted">
+              Processos enxutos, menos retrabalho e ferramentas que substituem etapas manuais — eficiência financeira
+              sem perda de qualidade.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Relatórios melhores, mais rápidos</h3>
+            <p class="muted">
+              Análises geradas em segundos, com storytelling, métricas-chave e recomendações acionáveis.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Diferenciais em novos pitches</h3>
+            <p class="muted">
+              Ferramentas e metodologias exclusivas que fortalecem propostas comerciais e aumentam a taxa de conversão
+              em novas contas.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- APLICAÇÕES -->
+    <section id="aplicacoes">
+      <div class="wrapper">
+        <div class="section-header">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Aplicações proprietárias
+          </div>
+          <h2>Ferramentas Raw Media que potencializam sua operação.</h2>
+          <p>
+            Aplicações criadas para ler dados, gerar diagnósticos, explicar resultados e sugerir caminhos em poucos
+            segundos.
+          </p>
+        </div>
+
+        <div class="cards-grid-3">
+          <div class="app-card">
+            <div class="app-chip">
+              <div class="app-chip-dot"></div>
+              Analytics · Mídia Digital
+            </div>
+            <h3 class="app-title">Analisador de Campanhas</h3>
+            <p class="app-desc">
+              Interpreta dados de campanhas em segundos, explica performance, aponta gargalos e recomenda otimizações.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Google</span>
+              <span class="tag">Meta</span>
+              <span class="tag">TikTok</span>
+              <span class="tag">Amazon</span>
+              <span class="tag">DV360</span>
+              <span class="tag">Planilhas</span>
+            </div>
+            <div class="app-footer">
+              Inclui opção conversacional: você pergunta, a IA responde em tempo real. Exportação em PDF disponível.
+            </div>
+          </div>
+
+          <div class="app-card">
+            <div class="app-chip">
+              <div class="app-chip-dot"></div>
+              Geo · Planejamento
+            </div>
+            <h3 class="app-title">Geo Marketing Insights</h3>
+            <p class="app-desc">
+              Avalia ruas, bairros e regiões com dados reais de renda, faixa etária, escolaridade e afinidades para
+              decisões de mídia e expansão.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Renda</span>
+              <span class="tag">Faixa etária</span>
+              <span class="tag">Afinidades</span>
+              <span class="tag">Escolaridade</span>
+              <span class="tag">Múltiplos pontos</span>
+            </div>
+            <div class="app-footer">
+              Ideal para cruzar pontos de venda, DOOH, rotas de distribuição e planejamento regional.
+            </div>
+          </div>
+
+          <div class="app-card">
+            <div class="app-chip">
+              <div class="app-chip-dot"></div>
+              OOH · DOOH
+            </div>
+            <h3 class="app-title">OOH Media Planner</h3>
+            <p class="app-desc">
+              Analisa roteiros de OOH e DOOH ponto a ponto, com perfil sociodemográfico detalhado e resumo analítico
+              por circuito.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Renda predominante</span>
+              <span class="tag">Afinidades</span>
+              <span class="tag">Faixa etária</span>
+              <span class="tag">Escolaridade</span>
+            </div>
+            <div class="app-footer">
+              Ajuda a qualificar inventário, defender investimentos e comprovar aderência de pontos ao público-alvo.
+            </div>
+          </div>
+
+          <div class="app-card">
+            <div class="app-chip">
+              <div class="app-chip-dot"></div>
+              Conteúdo · Social
+            </div>
+            <h3 class="app-title">Post Generator</h3>
+            <p class="app-desc">
+              Criação de posts (texto + imagem) com IA para redes sociais, com calendário visual e editor para ajustes
+              finos.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Copy + imagem</span>
+              <span class="tag">Calendário</span>
+              <span class="tag">Ajuste fino</span>
+            </div>
+            <div class="app-footer">
+              Ideal para pequenas operações que precisam manter consistência de conteúdo com pouco esforço.
+            </div>
+          </div>
+
+          <div class="app-card">
+            <div class="app-chip">
+              <div class="app-chip-dot"></div>
+              Sob medida
+            </div>
+            <h3 class="app-title">Desenvolvimento de aplicações específicas</h3>
+            <p class="app-desc">
+              Se sua operação tem um desafio particular, desenvolvemos aplicações sob medida sem onerar a fila de TI.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Dashboards</span>
+              <span class="tag">Automação</span>
+              <span class="tag">Fluxos customizados</span>
+            </div>
+            <div class="app-footer">
+              Custos competitivos e implementação rápida, desenhada diretamente para o seu fluxo de mídia.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODELOS DE NEGÓCIO -->
+    <section id="modelos">
+      <div class="wrapper">
+        <div class="section-header">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Modelos de contratação
+          </div>
+          <h2>Três formas de trabalhar com a Raw Media, de acordo com a maturidade da sua operação.</h2>
+          <p>
+            Você escolhe entre operação completa, acompanhamento contínuo ou projetos especiais de alto impacto.
+          </p>
+        </div>
+
+        <div class="models-grid">
+          <div class="model-card">
+            <div class="model-label">01</div>
+            <div class="model-title">AI-Driven Media Operations</div>
+            <p class="model-desc">
+              A Raw Media opera toda a mídia com IA + expertise, da estratégia à execução, trazendo eficiência, escala
+              e performance sem aumentar equipe.
+            </p>
+            <ul class="model-list">
+              <li>Gestão completa de mídia.</li>
+              <li>Alocação e otimização orientada por IA.</li>
+              <li>Relatórios inteligentes com recomendações.</li>
+              <li>Acesso integral à Raw Media AI Suite.</li>
+              <li>Suporte estratégico recorrente.</li>
+            </ul>
+          </div>
+
+          <div class="model-card">
+            <div class="model-label">02</div>
+            <div class="model-title">Consultoria Contínua</div>
+            <p class="model-desc">
+              Acesso às ferramentas, análises recorrentes, acompanhamento e recomendações estratégicas para evoluir a
+              operação mês a mês.
+            </p>
+            <ul class="model-list">
+              <li>Reuniões mensais de diagnóstico.</li>
+              <li>Configuração de fluxos de automação.</li>
+              <li>Aplicações Raw Media integradas ao time interno.</li>
+              <li>Treinamento e suporte para sua equipe.</li>
+            </ul>
+          </div>
+
+          <div class="model-card">
+            <div class="model-label">03</div>
+            <div class="model-title">Projeto Especial</div>
+            <p class="model-desc">
+              Sprints rápidos e de alto impacto para resolver desafios específicos de estrutura, processos ou
+              implementação de IA.
+            </p>
+            <ul class="model-list">
+              <li>Auditoria completa da operação de mídia.</li>
+              <li>Plano estratégico e tático.</li>
+              <li>Setup técnico e operacional.</li>
+              <li>Entregáveis claros e com início, meio e fim.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANOS E TABELA -->
+    <section id="planos">
+      <div class="wrapper">
+        <div class="section-header">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Investimento
+          </div>
+          <h2>Planos pensados para o tamanho da sua operação.</h2>
+          <p>
+            De operações menores em crescimento a estruturas mais complexas, os planos foram desenhados para equilibrar
+            eficiência operacional, tecnologia e acompanhamento.
+          </p>
+        </div>
+
+        <!-- PLANOS PRINCIPAIS -->
+        <div class="pricing-grid">
+          <!-- AI-Driven: Starter -->
+          <div class="pricing-card">
+            <div class="pricing-chip">
+              AI-Driven Media · Starter
+            </div>
+            <div class="pricing-name">Starter</div>
+            <div class="pricing-tagline">
+              Para agências ou anunciantes com investimento até <strong>R$ 50 mil/mês</strong>.
+            </div>
+            <div class="pricing-amount">
+              R$ 12.000<span>/mês</span>
+            </div>
+            <div class="pricing-meta">
+              Gestão completa de mídia com IA + relatórios inteligentes incluídos.
+            </div>
+            <div class="pricing-cta">
+              <span>→</span> Solicitar proposta Starter
+            </div>
+          </div>
+
+          <!-- AI-Driven: Growth -->
+          <div class="pricing-card featured">
+            <div class="pricing-chip">
+              AI-Driven Media · Growth
+            </div>
+            <div class="pricing-name">Growth</div>
+            <div class="pricing-tagline">
+              Para operações com investimento entre <strong>R$ 50–150 mil/mês</strong>.
+            </div>
+            <div class="pricing-amount">
+              R$ 18.000<span>/mês</span>
+            </div>
+            <div class="pricing-meta">
+              Ideal para contas em expansão, multicanais e com maior complexidade de dados.
+            </div>
+            <div class="pricing-cta">
+              <span>→</span> Conversar sobre o plano Growth
+            </div>
+          </div>
+
+          <!-- AI-Driven: Enterprise -->
+          <div class="pricing-card">
+            <div class="pricing-chip">
+              AI-Driven Media · Enterprise
+            </div>
+            <div class="pricing-name">Enterprise</div>
+            <div class="pricing-tagline">
+              Para contas com alta complexidade, múltiplos países ou estruturas avançadas.
+            </div>
+            <div class="pricing-amount">
+              Sob consulta
+            </div>
+            <div class="pricing-meta">
+              Desenho sob medida, considerando mix de plataformas, squads e metas globais.
+            </div>
+            <div class="pricing-cta">
+              <span>→</span> Agendar call de diagnóstico
+            </div>
+          </div>
+
+          <!-- Consultoria Contínua -->
+          <div class="pricing-card">
+            <div class="pricing-chip">
+              Consultoria Contínua
+            </div>
+            <div class="pricing-name">Plano Padrão</div>
+            <div class="pricing-tagline">
+              Para operações que querem manter a gestão interna e ganhar inteligência com IA.
+            </div>
+            <div class="pricing-amount">
+              R$ 4.500<span>/mês</span>
+            </div>
+            <div class="pricing-meta">
+              Acesso às aplicações Raw Media + reuniões de diagnóstico + recomendações estratégicas.
+            </div>
+            <div class="pricing-cta">
+              <span>→</span> Solicitar escopo detalhado
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabela comparativa -->
+        <div class="table-wrapper" aria-label="Tabela comparativa dos modelos de contratação">
+          <table>
+            <thead>
+              <tr>
+                <th>Recursos / Benefícios</th>
+                <th>AI-Driven Media Operations</th>
+                <th>Consultoria Contínua</th>
+                <th>Projeto Especial</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Operação de mídia completa</td>
+                <td class="t-check">Sim</td>
+                <td class="t-empty">Não</td>
+                <td class="t-empty">Não</td>
+              </tr>
+              <tr>
+                <td>Analisador de campanhas (IA)</td>
+                <td>Ilimitado</td>
+                <td>Até 300 análises/mês</td>
+                <td>Conforme escopo</td>
+              </tr>
+              <tr>
+                <td>Criação de relatórios automáticos</td>
+                <td>Completo</td>
+                <td>Parcial</td>
+                <td>Entrega final</td>
+              </tr>
+              <tr>
+                <td>Planejamento + execução</td>
+                <td>Integrado</td>
+                <td>Execução interna</td>
+                <td>Não incluso</td>
+              </tr>
+              <tr>
+                <td>Acesso à Raw Media AI Suite</td>
+                <td>Completo</td>
+                <td>Completo</td>
+                <td>Durante o projeto</td>
+              </tr>
+              <tr>
+                <td>Otimizações contínuas</td>
+                <td>Sim</td>
+                <td>Mensais</td>
+                <td>Não</td>
+              </tr>
+              <tr>
+                <td>Inteligência Geo + validação de OOH</td>
+                <td>Sob demanda</td>
+                <td>Sob demanda</td>
+                <td>Se incluído</td>
+              </tr>
+              <tr>
+                <td>Reuniões de acompanhamento</td>
+                <td>Semanais</td>
+                <td>Quinzenais</td>
+                <td>Durante o projeto</td>
+              </tr>
+              <tr>
+                <td>Treinamento do time</td>
+                <td>Sim</td>
+                <td>Sim</td>
+                <td>Se previsto</td>
+              </tr>
+              <tr>
+                <td>Prazo mínimo</td>
+                <td>6 meses</td>
+                <td>3 meses</td>
+                <td>Projeto único</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL / CONTATO -->
+    <section id="contato">
+      <div class="wrapper">
+        <div class="cta-block">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-dot"></span>
+              Próximos passos
+            </div>
+            <h3 class="cta-title">As empresas que aprenderem a trabalhar com IA hoje serão as líderes de amanhã.</h3>
+            <p class="cta-text">
+              Menores custos, maior eficiência e ganho de escala não são promessas futuristas — são vantagens concretas
+              de quem coloca IA no centro da operação.
+            </p>
+            <ul class="cta-list">
+              <li>Entendemos sua operação atual de mídia.</li>
+              <li>Identificamos pontos de ganho rápido com IA.</li>
+              <li>Desenhamos o modelo ideal: operação completa, consultoria contínua ou projeto especial.</li>
+            </ul>
+          </div>
+
+          <div class="cta-actions">
+            <a
+              href="https://wa.me/5511980993748?text=Quero+agendar+uma+conversa+sobre+a+consultoria+Prompt-First+da+Raw+Media"
+              class="btn btn-primary"
+            >
+              Agendar diagnóstico gratuito
+            </a>
+            <a href="mailto:castilho@rawmedia.com.br" class="btn btn-ghost">
+              Enviar briefing por e-mail
+            </a>
+            <div class="contact-lines">
+              <div>E-mail: <a href="mailto:castilho@rawmedia.com.br">castilho@rawmedia.com.br</a></div>
+              <div>Site: <a href="https://www.rawmedia.com.br" target="_blank" rel="noopener">www.rawmedia.com.br</a></div>
+              <div>WhatsApp: (11) 98099-3748</div>
+              <div>São Paulo · Atendimento para todo o Brasil</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div>
+          © <span id="year"></span> Raw Media · Consultoria Prompt-First em mídia e IA.
+        </div>
+        <div class="footer-right">
+          <div class="footer-pill">Andre Castilho · 25+ anos em mídia & dados</div>
+          <div class="footer-pill">IA aplicada a mídia, planejamento, performance e decisão</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Ano automático no rodapé
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Toggle simples do menu mobile
+    const toggle = document.getElementById("mobileToggle");
+    const navbar = document.querySelector(".navbar");
+
+    if (toggle) {
+      toggle.addEventListener("click", () => {
+        navbar.classList.toggle("navbar-expanded");
+      });
+    }
+
+    // Fecha o menu mobile ao clicar em um link
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        navbar.classList.remove("navbar-expanded");
+      });
+    });
+  </script>
+</body>
+</html>
